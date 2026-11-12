@@ -21,7 +21,7 @@ pub fn generic_validation_profile() -> ValidationProfile
 
 pub fn github_validation_profile() -> ValidationProfile
 
-pub fn make_location(uri~ : String, start_line~ : Int, start_column? : Int, end_line? : Int, end_column? : Int) -> Location
+pub fn make_location(uri~ : String, start_line~ : Int32, start_column? : Int32, end_line? : Int32, end_column? : Int32) -> Location
 
 pub fn make_suppression(kind~ : String, justification? : String, location? : Location, guid? : String) -> Suppression
 
@@ -56,121 +56,215 @@ pub fn validate_with_profile(SarifLog, ValidationProfile) -> ValidationReport
 // Errors
 
 // Types and methods
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub struct ArtifactChange {
   artifactLocation : ArtifactLocation
   replacements : Array[Replacement]
-} derive(Eq, ToJson, @debug.Debug, @json.FromJson)
+}
+pub fn ArtifactChange::equal(Self, Self) -> Bool
+pub fn ArtifactChange::from_json(@json.Json, @json.JsonPath) -> Self raise @json.JsonDecodeError
+pub fn ArtifactChange::not_equal(Self, Self) -> Bool
+pub fn ArtifactChange::to_json(Self) -> @json.Json
+pub fn ArtifactChange::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub struct ArtifactContent {
   text : String?
   binary : String?
-} derive(Eq, ToJson, @debug.Debug, @json.FromJson)
+}
+pub fn ArtifactContent::equal(Self, Self) -> Bool
+pub fn ArtifactContent::from_json(@json.Json, @json.JsonPath) -> Self raise @json.JsonDecodeError
+pub fn ArtifactContent::not_equal(Self, Self) -> Bool
+pub fn ArtifactContent::to_json(Self) -> @json.Json
+pub fn ArtifactContent::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub struct ArtifactLocation {
   uri : String?
   uriBaseId : String?
-  index : Int?
-} derive(Eq, ToJson, @debug.Debug, @json.FromJson)
+  index : Int32?
+}
+pub fn ArtifactLocation::equal(Self, Self) -> Bool
+pub fn ArtifactLocation::from_json(@json.Json, @json.JsonPath) -> Self raise @json.JsonDecodeError
+pub fn ArtifactLocation::not_equal(Self, Self) -> Bool
+pub fn ArtifactLocation::to_json(Self) -> @json.Json
+pub fn ArtifactLocation::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug, @json.ToJson)
 pub struct BaselineReport {
-  new_results : Int
-  unchanged_results : Int
-  absent_results : Int
-} derive(Eq, ToJson, @debug.Debug)
+  new_results : Int32
+  unchanged_results : Int32
+  absent_results : Int32
+}
+pub fn BaselineReport::equal(Self, Self) -> Bool
+pub fn BaselineReport::not_equal(Self, Self) -> Bool
+pub fn BaselineReport::to_json(Self) -> @json.Json
+pub fn BaselineReport::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug, @json.ToJson)
 pub enum BaselineState {
   New
   Unchanged
   Absent
-} derive(Eq, ToJson, @debug.Debug)
+}
+pub fn BaselineState::equal(Self, Self) -> Bool
+pub fn BaselineState::not_equal(Self, Self) -> Bool
+pub fn BaselineState::to_json(Self) -> @json.Json
+pub fn BaselineState::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub struct Fix {
   description : Message?
   artifactChanges : Array[ArtifactChange]?
-} derive(Eq, ToJson, @debug.Debug, @json.FromJson)
+}
+pub fn Fix::equal(Self, Self) -> Bool
+pub fn Fix::from_json(@json.Json, @json.JsonPath) -> Self raise @json.JsonDecodeError
+pub fn Fix::not_equal(Self, Self) -> Bool
+pub fn Fix::to_json(Self) -> @json.Json
+pub fn Fix::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug, @json.ToJson)
 pub enum IssueSeverity {
   IssueError
   IssueWarning
-} derive(Eq, ToJson, @debug.Debug)
+}
+pub fn IssueSeverity::equal(Self, Self) -> Bool
+pub fn IssueSeverity::not_equal(Self, Self) -> Bool
+pub fn IssueSeverity::to_json(Self) -> @json.Json
+pub fn IssueSeverity::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub struct Location {
   physicalLocation : PhysicalLocation?
   message : Message?
-} derive(Eq, ToJson, @debug.Debug, @json.FromJson)
+}
+pub fn Location::equal(Self, Self) -> Bool
+pub fn Location::from_json(@json.Json, @json.JsonPath) -> Self raise @json.JsonDecodeError
+pub fn Location::not_equal(Self, Self) -> Bool
+pub fn Location::to_json(Self) -> @json.Json
+pub fn Location::to_repr(Self) -> @debug.Repr
 
 pub struct LogBuilder {
   mut tool : ToolComponent
   results : Array[SarifResult]
   mut schema : String?
 }
-pub fn LogBuilder::add_result(Self, rule_id? : String, level? : String, message~ : Message, location? : Location) -> Int
+pub fn LogBuilder::add_result(Self, rule_id? : String, level? : String, message~ : Message, location? : Location) -> Int32
 pub fn LogBuilder::add_rule(Self, id~ : String, name? : String, help_uri? : String) -> Unit
 pub fn LogBuilder::finish(Self) -> SarifLog
 pub fn LogBuilder::new(tool_name~ : String, tool_version? : String) -> Self
-pub fn LogBuilder::set_baseline_state(Self, Int, String) -> Unit
-pub fn LogBuilder::set_fingerprints(Self, Int, Map[String, String]) -> Unit
-pub fn LogBuilder::set_fixes(Self, Int, Array[Fix]) -> Unit
-pub fn LogBuilder::set_locations(Self, Int, Array[Location]) -> Unit
-pub fn LogBuilder::set_partial_fingerprints(Self, Int, Map[String, String]) -> Unit
-pub fn LogBuilder::set_properties(Self, Int, Map[String, Json]) -> Unit
-pub fn LogBuilder::set_related_locations(Self, Int, Array[Location]) -> Unit
+pub fn LogBuilder::set_baseline_state(Self, Int32, String) -> Unit
+pub fn LogBuilder::set_fingerprints(Self, Int32, Map[String, String]) -> Unit
+pub fn LogBuilder::set_fixes(Self, Int32, Array[Fix]) -> Unit
+pub fn LogBuilder::set_locations(Self, Int32, Array[Location]) -> Unit
+pub fn LogBuilder::set_partial_fingerprints(Self, Int32, Map[String, String]) -> Unit
+pub fn LogBuilder::set_properties(Self, Int32, Map[String, @json.Json]) -> Unit
+pub fn LogBuilder::set_related_locations(Self, Int32, Array[Location]) -> Unit
 pub fn LogBuilder::set_schema(Self, String) -> Unit
-pub fn LogBuilder::set_suppressions(Self, Int, Array[Suppression]) -> Unit
+pub fn LogBuilder::set_suppressions(Self, Int32, Array[Suppression]) -> Unit
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub struct Message {
   text : String?
   markdown : String?
-} derive(Eq, ToJson, @debug.Debug, @json.FromJson)
+}
+pub fn Message::equal(Self, Self) -> Bool
+pub fn Message::from_json(@json.Json, @json.JsonPath) -> Self raise @json.JsonDecodeError
+pub fn Message::not_equal(Self, Self) -> Bool
+pub fn Message::to_json(Self) -> @json.Json
+pub fn Message::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub struct PhysicalLocation {
   artifactLocation : ArtifactLocation?
   region : Region?
-} derive(Eq, ToJson, @debug.Debug, @json.FromJson)
+}
+pub fn PhysicalLocation::equal(Self, Self) -> Bool
+pub fn PhysicalLocation::from_json(@json.Json, @json.JsonPath) -> Self raise @json.JsonDecodeError
+pub fn PhysicalLocation::not_equal(Self, Self) -> Bool
+pub fn PhysicalLocation::to_json(Self) -> @json.Json
+pub fn PhysicalLocation::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub struct Region {
-  startLine : Int?
-  startColumn : Int?
-  endLine : Int?
-  endColumn : Int?
+  startLine : Int32?
+  startColumn : Int32?
+  endLine : Int32?
+  endColumn : Int32?
   snippet : ArtifactContent?
-} derive(Eq, ToJson, @debug.Debug, @json.FromJson)
+}
+pub fn Region::equal(Self, Self) -> Bool
+pub fn Region::from_json(@json.Json, @json.JsonPath) -> Self raise @json.JsonDecodeError
+pub fn Region::not_equal(Self, Self) -> Bool
+pub fn Region::to_json(Self) -> @json.Json
+pub fn Region::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub struct Replacement {
   deletedRegion : Region
   insertedContent : ArtifactContent?
-} derive(Eq, ToJson, @debug.Debug, @json.FromJson)
+}
+pub fn Replacement::equal(Self, Self) -> Bool
+pub fn Replacement::from_json(@json.Json, @json.JsonPath) -> Self raise @json.JsonDecodeError
+pub fn Replacement::not_equal(Self, Self) -> Bool
+pub fn Replacement::to_json(Self) -> @json.Json
+pub fn Replacement::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub struct ReportingDescriptor {
   id : String
   name : String?
   shortDescription : Message?
   fullDescription : Message?
   helpUri : String?
-} derive(Eq, ToJson, @debug.Debug, @json.FromJson)
+}
+pub fn ReportingDescriptor::equal(Self, Self) -> Bool
+pub fn ReportingDescriptor::from_json(@json.Json, @json.JsonPath) -> Self raise @json.JsonDecodeError
+pub fn ReportingDescriptor::not_equal(Self, Self) -> Bool
+pub fn ReportingDescriptor::to_json(Self) -> @json.Json
+pub fn ReportingDescriptor::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub struct Run {
   tool : Tool
   results : Array[SarifResult]?
   automationDetails : RunAutomationDetails?
-} derive(Eq, ToJson, @debug.Debug, @json.FromJson)
+}
+pub fn Run::equal(Self, Self) -> Bool
+pub fn Run::from_json(@json.Json, @json.JsonPath) -> Self raise @json.JsonDecodeError
+pub fn Run::not_equal(Self, Self) -> Bool
+pub fn Run::to_json(Self) -> @json.Json
+pub fn Run::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub struct RunAutomationDetails {
   id : String?
   guid : String?
-} derive(Eq, ToJson, @debug.Debug, @json.FromJson)
+}
+pub fn RunAutomationDetails::equal(Self, Self) -> Bool
+pub fn RunAutomationDetails::from_json(@json.Json, @json.JsonPath) -> Self raise @json.JsonDecodeError
+pub fn RunAutomationDetails::not_equal(Self, Self) -> Bool
+pub fn RunAutomationDetails::to_json(Self) -> @json.Json
+pub fn RunAutomationDetails::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub struct SarifLog {
   version : String
   schema : String?
   runs : Array[Run]
-} derive(Eq, @debug.Debug)
-pub impl ToJson for SarifLog
+}
+pub fn SarifLog::equal(Self, Self) -> Bool
+pub fn SarifLog::from_json(@json.Json, @json.JsonPath) -> Self raise @json.JsonDecodeError
+pub fn SarifLog::not_equal(Self, Self) -> Bool
+pub fn SarifLog::to_json(Self) -> @json.Json
+pub fn SarifLog::to_repr(Self) -> @debug.Repr
 pub impl @json.FromJson for SarifLog
+pub impl @json.ToJson for SarifLog
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub struct SarifResult {
   ruleId : String?
-  ruleIndex : Int?
+  ruleIndex : Int32?
   level : String?
   message : Message
   locations : Array[Location]?
@@ -179,64 +273,108 @@ pub struct SarifResult {
   fingerprints : Map[String, String]?
   suppressions : Array[Suppression]?
   fixes : Array[Fix]?
-  properties : Map[String, Json]?
+  properties : Map[String, @json.Json]?
   baselineState : String?
-} derive(Eq, ToJson, @debug.Debug, @json.FromJson)
+}
+pub fn SarifResult::equal(Self, Self) -> Bool
+pub fn SarifResult::from_json(@json.Json, @json.JsonPath) -> Self raise @json.JsonDecodeError
+pub fn SarifResult::not_equal(Self, Self) -> Bool
+pub fn SarifResult::to_json(Self) -> @json.Json
+pub fn SarifResult::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug, @json.ToJson)
 pub struct SarifSummary {
-  run_count : Int
-  result_count : Int
-  error_count : Int
-  warning_count : Int
-  note_count : Int
-  none_count : Int
-  unknown_level_count : Int
-  unique_rule_count : Int
-} derive(Eq, ToJson, @debug.Debug)
+  run_count : Int32
+  result_count : Int32
+  error_count : Int32
+  warning_count : Int32
+  note_count : Int32
+  none_count : Int32
+  unknown_level_count : Int32
+  unique_rule_count : Int32
+}
+pub fn SarifSummary::equal(Self, Self) -> Bool
+pub fn SarifSummary::not_equal(Self, Self) -> Bool
+pub fn SarifSummary::to_json(Self) -> @json.Json
+pub fn SarifSummary::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub struct Suppression {
   kind : String
   justification : String?
   location : Location?
   guid : String?
-} derive(Eq, ToJson, @debug.Debug, @json.FromJson)
+}
+pub fn Suppression::equal(Self, Self) -> Bool
+pub fn Suppression::from_json(@json.Json, @json.JsonPath) -> Self raise @json.JsonDecodeError
+pub fn Suppression::not_equal(Self, Self) -> Bool
+pub fn Suppression::to_json(Self) -> @json.Json
+pub fn Suppression::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub struct Tool {
   driver : ToolComponent
   extensions : Array[ToolComponent]?
-} derive(Eq, ToJson, @debug.Debug, @json.FromJson)
+}
+pub fn Tool::equal(Self, Self) -> Bool
+pub fn Tool::from_json(@json.Json, @json.JsonPath) -> Self raise @json.JsonDecodeError
+pub fn Tool::not_equal(Self, Self) -> Bool
+pub fn Tool::to_json(Self) -> @json.Json
+pub fn Tool::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub struct ToolComponent {
   name : String
   version : String?
   semanticVersion : String?
   informationUri : String?
   rules : Array[ReportingDescriptor]?
-} derive(Eq, ToJson, @debug.Debug, @json.FromJson)
+}
+pub fn ToolComponent::equal(Self, Self) -> Bool
+pub fn ToolComponent::from_json(@json.Json, @json.JsonPath) -> Self raise @json.JsonDecodeError
+pub fn ToolComponent::not_equal(Self, Self) -> Bool
+pub fn ToolComponent::to_json(Self) -> @json.Json
+pub fn ToolComponent::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug, @json.ToJson)
 pub struct ValidationIssue {
   severity : IssueSeverity
   code : String
   path : String
   message : String
-} derive(Eq, ToJson, @debug.Debug)
+}
+pub fn ValidationIssue::equal(Self, Self) -> Bool
+pub fn ValidationIssue::not_equal(Self, Self) -> Bool
+pub fn ValidationIssue::to_json(Self) -> @json.Json
+pub fn ValidationIssue::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug, @json.ToJson)
 pub enum ValidationProfile {
   Generic
   Github
   Strict
-} derive(Eq, ToJson, @debug.Debug)
+}
+pub fn ValidationProfile::equal(Self, Self) -> Bool
+pub fn ValidationProfile::not_equal(Self, Self) -> Bool
+pub fn ValidationProfile::to_json(Self) -> @json.Json
+pub fn ValidationProfile::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug, @json.ToJson)
 pub struct ValidationReport {
   issues : Array[ValidationIssue]
-} derive(Eq, ToJson, @debug.Debug)
-pub fn ValidationReport::error_count(Self) -> Int
+}
+pub fn ValidationReport::equal(Self, Self) -> Bool
+pub fn ValidationReport::error_count(Self) -> Int32
 pub fn ValidationReport::is_valid(Self) -> Bool
-pub fn ValidationReport::warning_count(Self) -> Int
+pub fn ValidationReport::not_equal(Self, Self) -> Bool
+pub fn ValidationReport::to_json(Self) -> @json.Json
+pub fn ValidationReport::to_repr(Self) -> @debug.Repr
+pub fn ValidationReport::warning_count(Self) -> Int32
 
-type WireSarifLog derive(@json.FromJson)
+#derive(@json.FromJson)
+type WireSarifLog
+pub fn WireSarifLog::from_json(@json.Json, @json.JsonPath) -> Self raise @json.JsonDecodeError
 
 // Type aliases
 
 // Traits
-

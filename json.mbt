@@ -1,8 +1,9 @@
 ///|
+#derive(FromJson)
 struct WireSarifLog {
   version : String
   runs : Array[Run]
-} derive(FromJson)
+}
 
 ///|
 pub impl FromJson for SarifLog with fn from_json(json, path) {
@@ -16,17 +17,17 @@ pub impl FromJson for SarifLog with fn from_json(json, path) {
       }
     _ => None
   }
-  { version: wire.version, schema, runs: wire.runs }
+  { version: wire.version, schema, runs: wire.runs, }
 }
 
 ///|
 pub impl ToJson for SarifLog with fn to_json(self) {
   let fields : Map[String, Json] = {
-    "version": self.version.to_json(),
-    "runs": self.runs.to_json(),
+    "version": Json::string(self.version),
+    "runs": ToJson::to_json(self.runs),
   }
   match self.schema {
-    Some(schema) => fields["$schema"] = schema.to_json()
+    Some(schema) => fields["$schema"] = Json::string(schema)
     None => ()
   }
   Json::object(fields)
@@ -44,10 +45,13 @@ pub fn parse(input : StringView) -> SarifLog raise {
 
 ///|
 /// Serialize a typed SARIF log as JSON.
-pub fn stringify(log : SarifLog, pretty? : Bool = false) -> String {
+pub fn stringify(log : SarifLog, pretty~ : Bool = false) -> String {
   if pretty {
     log.to_json().stringify(indent=2)
   } else {
     log.to_json().stringify()
   }
 }
+
+///|
+pub extend WireSarifLog with FromJson::{from_json}

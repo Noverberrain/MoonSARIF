@@ -101,26 +101,28 @@ pub fn deduplicate(log : SarifLog) -> SarifLog {
         )
       None => None
     }
-    { tool: run.tool, results, automationDetails: run.automationDetails }
+    { tool: run.tool, results, automationDetails: run.automationDetails, }
   })
-  { version: log.version, schema: log.schema, runs }
+  { version: log.version, schema: log.schema, runs, }
 }
 
 ///|
 /// State of a result when compared with a previous SARIF baseline.
+#derive(Debug, Eq, ToJson)
 pub enum BaselineState {
   New
   Unchanged
   Absent
-} derive(Debug, Eq, ToJson)
+}
 
 ///|
 /// Aggregate counts produced by a baseline comparison.
+#derive(Debug, Eq, ToJson)
 pub struct BaselineReport {
-  new_results : Int
-  unchanged_results : Int
-  absent_results : Int
-} derive(Debug, Eq, ToJson)
+  new_results : Int32
+  unchanged_results : Int32
+  absent_results : Int32
+}
 
 ///|
 /// Compare unique result identities in `current` with `baseline`.
@@ -176,7 +178,7 @@ pub fn compare_baseline(
       }
     }
   }
-  { new_results, unchanged_results, absent_results }
+  { new_results, unchanged_results, absent_results, }
 }
 
 ///|
@@ -225,7 +227,25 @@ pub fn annotate_baseline(current : SarifLog, baseline : SarifLog) -> SarifLog {
         )
       None => None
     }
-    { tool: run.tool, results, automationDetails: run.automationDetails }
+    { tool: run.tool, results, automationDetails: run.automationDetails, }
   })
-  { version: current.version, schema: current.schema, runs }
+  { version: current.version, schema: current.schema, runs, }
 }
+
+///|
+pub extend BaselineReport with Debug::{to_repr}
+
+///|
+pub extend BaselineReport with ToJson::{to_json}
+
+///|
+pub extend BaselineReport with Eq::{not_equal, equal}
+
+///|
+pub extend BaselineState with Debug::{to_repr}
+
+///|
+pub extend BaselineState with ToJson::{to_json}
+
+///|
+pub extend BaselineState with Eq::{not_equal, equal}

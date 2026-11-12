@@ -132,6 +132,8 @@ CLI 退出码：`0` 表示成功，`1` 表示校验发现 SARIF 错误，`2` 表
 
 ## 验证
 
+2026-11-13 在 Windows 使用 `moon 0.1.20261104`、`moonc 0.10.20+65efd5b93` 验证 wasm、wasm-gc、JS 和 native 的检查、构建与测试。
+
 ```bash
 moon fmt
 moon check --target all --deny-warn --warn-list +73

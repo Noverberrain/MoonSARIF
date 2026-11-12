@@ -4,7 +4,7 @@ test "result path matching normalizes separators" {
     ruleId: Some("PATH"),
     ruleIndex: None,
     level: Some("warning"),
-    message: { text: Some("path test"), markdown: None },
+    message: { text: Some("path test"), markdown: None, },
     locations: Some([
       {
         physicalLocation: Some({

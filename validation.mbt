@@ -1,24 +1,27 @@
 ///|
 /// Severity assigned to a validation issue.
+#derive(Debug, Eq, ToJson)
 pub enum IssueSeverity {
   IssueError
   IssueWarning
-} derive(Debug, Eq, ToJson)
+}
 
 ///|
 /// A machine-readable validation finding.
+#derive(Debug, Eq, ToJson)
 pub struct ValidationIssue {
   severity : IssueSeverity
   code : String
   path : String
   message : String
-} derive(Debug, Eq, ToJson)
+}
 
 ///|
 /// Complete validation result for one SARIF log.
+#derive(Debug, Eq, ToJson)
 pub struct ValidationReport {
   issues : Array[ValidationIssue]
-} derive(Debug, Eq, ToJson)
+}
 
 ///|
 /// Whether validation produced no errors.
@@ -28,7 +31,7 @@ pub fn ValidationReport::is_valid(self : ValidationReport) -> Bool {
 
 ///|
 /// Count errors in a validation report.
-pub fn ValidationReport::error_count(self : ValidationReport) -> Int {
+pub fn ValidationReport::error_count(self : ValidationReport) -> Int32 {
   self.issues.fold(init=0, fn(count, issue) {
     if issue.severity == IssueError {
       count + 1
@@ -40,7 +43,7 @@ pub fn ValidationReport::error_count(self : ValidationReport) -> Int {
 
 ///|
 /// Count warnings in a validation report.
-pub fn ValidationReport::warning_count(self : ValidationReport) -> Int {
+pub fn ValidationReport::warning_count(self : ValidationReport) -> Int32 {
   self.issues.fold(init=0, fn(count, issue) {
     if issue.severity == IssueWarning {
       count + 1
@@ -58,7 +61,7 @@ fn add_issue(
   path : String,
   message : String,
 ) -> Unit {
-  issues.push({ severity, code, path, message })
+  issues.push({ severity, code, path, message, })
 }
 
 ///|
@@ -253,3 +256,30 @@ pub fn validate(log : SarifLog) -> ValidationReport {
   }
   { issues, }
 }
+
+///|
+pub extend IssueSeverity with Debug::{to_repr}
+
+///|
+pub extend IssueSeverity with ToJson::{to_json}
+
+///|
+pub extend IssueSeverity with Eq::{not_equal, equal}
+
+///|
+pub extend ValidationIssue with Debug::{to_repr}
+
+///|
+pub extend ValidationIssue with ToJson::{to_json}
+
+///|
+pub extend ValidationIssue with Eq::{not_equal, equal}
+
+///|
+pub extend ValidationReport with Debug::{to_repr}
+
+///|
+pub extend ValidationReport with ToJson::{to_json}
+
+///|
+pub extend ValidationReport with Eq::{not_equal, equal}

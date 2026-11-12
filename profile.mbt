@@ -1,10 +1,11 @@
 ///|
 /// Validation rules to apply to a SARIF log.
+#derive(Debug, Eq, ToJson)
 pub enum ValidationProfile {
   Generic
   Github
   Strict
-} derive(Debug, Eq, ToJson)
+}
 
 ///|
 /// Return the generic validation profile.
@@ -159,3 +160,12 @@ fn is_relative_uri(uri : String) -> Bool {
   !uri.contains("://") &&
   !(uri.length() >= 2 && uri[1] == ':')
 }
+
+///|
+pub extend ValidationProfile with Debug::{to_repr}
+
+///|
+pub extend ValidationProfile with ToJson::{to_json}
+
+///|
+pub extend ValidationProfile with Eq::{not_equal, equal}

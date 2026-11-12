@@ -10,7 +10,7 @@ pub struct LogBuilder {
 /// Create a builder with a SARIF 2.1.0 tool driver.
 pub fn LogBuilder::new(
   tool_name~ : String,
-  tool_version? : String = "",
+  tool_version~ : String = "",
 ) -> LogBuilder {
   let version = if tool_version.is_empty() { None } else { Some(tool_version) }
   {
@@ -71,7 +71,7 @@ pub fn LogBuilder::add_result(
   level? : String,
   message~ : Message,
   location? : Location,
-) -> Int {
+) -> Int32 {
   let locations = match location {
     Some(value) => Some([value])
     None => None
@@ -97,7 +97,7 @@ pub fn LogBuilder::add_result(
 ///|
 fn LogBuilder::update_result(
   self : LogBuilder,
-  result_index : Int,
+  result_index : Int32,
   update : (SarifResult) -> SarifResult,
 ) -> Unit {
   self.results[result_index] = update(self.results[result_index])
@@ -107,7 +107,7 @@ fn LogBuilder::update_result(
 /// Replace the primary locations of a result.
 pub fn LogBuilder::set_locations(
   self : LogBuilder,
-  result_index : Int,
+  result_index : Int32,
   locations : Array[Location],
 ) -> Unit {
   self.update_result(result_index, fn(result) {
@@ -132,7 +132,7 @@ pub fn LogBuilder::set_locations(
 /// Set related locations for a result.
 pub fn LogBuilder::set_related_locations(
   self : LogBuilder,
-  result_index : Int,
+  result_index : Int32,
   locations : Array[Location],
 ) -> Unit {
   self.update_result(result_index, fn(result) {
@@ -157,7 +157,7 @@ pub fn LogBuilder::set_related_locations(
 /// Set partial fingerprints for a result.
 pub fn LogBuilder::set_partial_fingerprints(
   self : LogBuilder,
-  result_index : Int,
+  result_index : Int32,
   fingerprints : Map[String, String],
 ) -> Unit {
   self.update_result(result_index, fn(result) {
@@ -182,7 +182,7 @@ pub fn LogBuilder::set_partial_fingerprints(
 /// Set fingerprints for a result.
 pub fn LogBuilder::set_fingerprints(
   self : LogBuilder,
-  result_index : Int,
+  result_index : Int32,
   fingerprints : Map[String, String],
 ) -> Unit {
   self.update_result(result_index, fn(result) {
@@ -207,7 +207,7 @@ pub fn LogBuilder::set_fingerprints(
 /// Set suppressions for a result.
 pub fn LogBuilder::set_suppressions(
   self : LogBuilder,
-  result_index : Int,
+  result_index : Int32,
   suppressions : Array[Suppression],
 ) -> Unit {
   self.update_result(result_index, fn(result) {
@@ -232,7 +232,7 @@ pub fn LogBuilder::set_suppressions(
 /// Set fixes for a result.
 pub fn LogBuilder::set_fixes(
   self : LogBuilder,
-  result_index : Int,
+  result_index : Int32,
   fixes : Array[Fix],
 ) -> Unit {
   self.update_result(result_index, fn(result) {
@@ -257,7 +257,7 @@ pub fn LogBuilder::set_fixes(
 /// Set arbitrary SARIF properties for a result.
 pub fn LogBuilder::set_properties(
   self : LogBuilder,
-  result_index : Int,
+  result_index : Int32,
   properties : Map[String, Json],
 ) -> Unit {
   self.update_result(result_index, fn(result) {
@@ -282,7 +282,7 @@ pub fn LogBuilder::set_properties(
 /// Set the baseline state for a result.
 pub fn LogBuilder::set_baseline_state(
   self : LogBuilder,
-  result_index : Int,
+  result_index : Int32,
   baseline_state : String,
 ) -> Unit {
   self.update_result(result_index, fn(result) {
@@ -311,7 +311,7 @@ pub fn LogBuilder::finish(self : LogBuilder) -> SarifLog {
     schema: self.schema,
     runs: [
       {
-        tool: { driver: self.tool, extensions: None },
+        tool: { driver: self.tool, extensions: None, },
         results: Some(self.results),
         automationDetails: None,
       },
@@ -322,13 +322,13 @@ pub fn LogBuilder::finish(self : LogBuilder) -> SarifLog {
 ///|
 /// Construct a text SARIF message.
 pub fn message_text(text : String) -> Message {
-  { text: Some(text), markdown: None }
+  { text: Some(text), markdown: None, }
 }
 
 ///|
 /// Construct a markdown SARIF message.
 pub fn message_markdown(markdown : String) -> Message {
-  { text: None, markdown: Some(markdown) }
+  { text: None, markdown: Some(markdown), }
 }
 
 ///|
@@ -339,21 +339,21 @@ pub fn make_suppression(
   location? : Location,
   guid? : String,
 ) -> Suppression {
-  { kind, justification, location, guid }
+  { kind, justification, location, guid, }
 }
 
 ///|
 /// Construct a source location with a one-based start line.
 pub fn make_location(
   uri~ : String,
-  start_line~ : Int,
-  start_column? : Int,
-  end_line? : Int,
-  end_column? : Int,
+  start_line~ : Int32,
+  start_column? : Int32,
+  end_line? : Int32,
+  end_column? : Int32,
 ) -> Location {
   {
     physicalLocation: Some({
-      artifactLocation: Some({ uri: Some(uri), uriBaseId: None, index: None }),
+      artifactLocation: Some({ uri: Some(uri), uriBaseId: None, index: None, }),
       region: Some({
         startLine: Some(start_line),
         startColumn: start_column,

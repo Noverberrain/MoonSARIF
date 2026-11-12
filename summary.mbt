@@ -1,15 +1,16 @@
 ///|
 /// Compact metrics for a SARIF log.
+#derive(Debug, Eq, ToJson)
 pub struct SarifSummary {
-  run_count : Int
-  result_count : Int
-  error_count : Int
-  warning_count : Int
-  note_count : Int
-  none_count : Int
-  unknown_level_count : Int
-  unique_rule_count : Int
-} derive(Debug, Eq, ToJson)
+  run_count : Int32
+  result_count : Int32
+  error_count : Int32
+  warning_count : Int32
+  note_count : Int32
+  none_count : Int32
+  unknown_level_count : Int32
+  unique_rule_count : Int32
+}
 
 ///|
 /// Build an aggregate summary across every run.
@@ -106,9 +107,9 @@ pub fn filter_results(
         )
       None => None
     }
-    { tool: run.tool, results, automationDetails: run.automationDetails }
+    { tool: run.tool, results, automationDetails: run.automationDetails, }
   })
-  { version: log.version, schema: log.schema, runs }
+  { version: log.version, schema: log.schema, runs, }
 }
 
 ///|
@@ -124,5 +125,14 @@ pub fn merge(logs : ArrayView[SarifLog]) -> SarifLog? {
       runs.push(run)
     }
   }
-  Some({ version: first.version, schema: first.schema, runs })
+  Some({ version: first.version, schema: first.schema, runs, })
 }
+
+///|
+pub extend SarifSummary with Debug::{to_repr}
+
+///|
+pub extend SarifSummary with ToJson::{to_json}
+
+///|
+pub extend SarifSummary with Eq::{not_equal, equal}

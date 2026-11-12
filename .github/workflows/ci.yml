@@ -34,6 +34,9 @@ jobs:
       - name: Test all stable backends
         run: moon test --target all --deny-warn
 
+      - name: Build verified backends
+        run: moon build --target all --deny-warn
+
       - name: Smoke test native CLI
         run: |
           moon run cmd/main -- version

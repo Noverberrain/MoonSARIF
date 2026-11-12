@@ -67,7 +67,7 @@ fn has_option(args : ArrayView[String], name : String) -> Bool {
 }
 
 ///|
-fn int_option(args : ArrayView[String], name : String) -> Int? {
+fn int_option(args : ArrayView[String], name : String) -> Int32? {
   match option_value(args, [name]) {
     Some(value) => Some(@string.parse_int(value)) catch { _ => None }
     None => None
@@ -138,7 +138,7 @@ fn parse_profile(value : String) -> @moonsarif.ValidationProfile? {
 }
 
 ///|
-fn command_validate(args : ArrayView[String]) -> Int {
+fn command_validate(args : ArrayView[String]) -> Int32 {
   let paths = positional_args(args)
   guard paths is [path] else {
     println("error: validate expects exactly one SARIF file")
@@ -170,7 +170,7 @@ fn command_validate(args : ArrayView[String]) -> Int {
 }
 
 ///|
-fn command_github_check(args : ArrayView[String]) -> Int {
+fn command_github_check(args : ArrayView[String]) -> Int32 {
   let paths = positional_args(args)
   guard paths is [path] else {
     println("error: github-check expects exactly one SARIF file")
@@ -191,7 +191,7 @@ fn command_github_check(args : ArrayView[String]) -> Int {
 }
 
 ///|
-fn command_summary(args : ArrayView[String]) -> Int {
+fn command_summary(args : ArrayView[String]) -> Int32 {
   let paths = positional_args(args)
   guard paths is [path] else {
     println("error: summary expects exactly one SARIF file")
@@ -210,7 +210,7 @@ fn command_summary(args : ArrayView[String]) -> Int {
 }
 
 ///|
-fn command_filter(args : ArrayView[String]) -> Int {
+fn command_filter(args : ArrayView[String]) -> Int32 {
   let paths = positional_args(args)
   guard paths is [path] else {
     println("error: filter expects exactly one input SARIF file")
@@ -235,7 +235,7 @@ fn command_filter(args : ArrayView[String]) -> Int {
 }
 
 ///|
-fn command_merge(args : ArrayView[String]) -> Int {
+fn command_merge(args : ArrayView[String]) -> Int32 {
   let paths = positional_args(args)
   guard !paths.is_empty() else {
     println("error: merge expects at least one input SARIF file")
@@ -264,7 +264,7 @@ fn command_merge(args : ArrayView[String]) -> Int {
 ///|
 
 ///|
-fn command_deduplicate(args : ArrayView[String]) -> Int {
+fn command_deduplicate(args : ArrayView[String]) -> Int32 {
   let paths = positional_args(args)
   guard paths is [path] else {
     println("error: deduplicate expects exactly one input SARIF file")
@@ -281,7 +281,7 @@ fn command_deduplicate(args : ArrayView[String]) -> Int {
 }
 
 ///|
-fn command_baseline(args : ArrayView[String]) -> Int {
+fn command_baseline(args : ArrayView[String]) -> Int32 {
   let paths = positional_args(args)
   guard paths is [current_path, baseline_path] else {
     println("error: baseline expects a current log and a baseline log")
@@ -310,7 +310,7 @@ fn command_baseline(args : ArrayView[String]) -> Int {
 }
 
 ///|
-fn command_report(args : ArrayView[String]) -> Int {
+fn command_report(args : ArrayView[String]) -> Int32 {
   let paths = positional_args(args)
   guard paths is [path] else {
     println("error: report expects exactly one input SARIF file")
